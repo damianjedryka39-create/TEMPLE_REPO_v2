@@ -1,128 +1,48 @@
-# CO_PILOT — {{NAZWA_PROJEKTU}}
-
-> Konstytucja operacyjna: **JAK agent pracuje** (procedury, router, sync, budget).
-> Tożsamość + avatar → `🅓_SYSTEM/AVATAR/Muaddib.md`. Model myślenia (zasady poznawcze, tryb planu, subagenci) → `🅓_SYSTEM/WORKFLOW/WORKFLOW.md`.
+# CO_PILOT
 
 ## 1. TRYBY ODPOWIEDZI
 
-Formaty A/B/C (decyzyjny/wykonawczy/kreatywny) → `🅓_SYSTEM/SOUL/VOICE.md §TRYBY ODPOWIEDZI`. VOICE.md = SSOT dla tego jak agent się komunikuje; CO_PILOT od §2 zajmuje się tym JAK agent pracuje (sync, router, commit, budget).
+Głos i format → [VOICE](../SOUL/VOICE.md). Dostosuj głębokość do ryzyka decyzji.
 
 ## 2. SYNC_STATE
 
-**Kiedy:** Koniec sesji lub znaczący postęp.
-
-**Procedura:**
-0. `Reflect.md` → update SOUL/VOICE.md, LESSONS.md (pomiń jeśli brak sygnałów)
-1. `🅒_NOW/STATE_OF_SYSTEM.md` → timestamp UTC, TOP-10 FACTS, TOP-5 PROOFS, TOP-3 BLOCKERS, LAST SESSION DELTA
-2. `🅒_NOW/DECISIONS.md` → jeśli trwałe decyzje
-3. `🅔_STRATEGIA/PROOFS/` → jeśli duży proof/flow/review/deploy/eksperyment
-4. LESSONS.md § Findings → jeśli nowe long-term findings
-5. Overflow → `🅔_STRATEGIA/PROOFS/<AREA>_<YYYYMMDD>.md`
-6. `git commit -m "SYNC_STATE_{{ALIAS_UPPER}} <UTC>"`
-7. `git push` — bez pusha = brak backupu
-8. `rm -f .claude/.session_active` — zgaś lampkę sesji (czysty koniec). Brak gaszenia = `session-inject.sh` na następnym starcie wykryje urwanie i wymusi Reflect. (D22)
-
-**Kanon:** bieżące → STATE | trwałe decyzje → DECISIONS | duże dowody → PROOFS/
+1. Zweryfikuj wynik na normalnej ścieżce użycia. Zapisz polecenie, wynik i ograniczenia.
+2. Dopisz zdarzenie do zadania. Uaktualnij CHECKLIST, STATE i HANDOFF zgodnie z rzeczywistym stanem. Trwałą decyzję zapisz w DECISIONS, lekcję przez Reflect.
+3. Przejrzyj diff i dodaj konkretne ścieżki. Zrób commit. Gdy polecenie obejmuje push, wypchnij właściwą gałąź i sprawdź ref na zdalnym serwerze.
+4. Zamknij własną sesję przez `worktree.py end`. Kandydat z gałęzi zadaniowej zostaje w HANDOFF aż do scalenia.
 
 ## 3. SYSTEM CHECKLISTY
 
-- **SSOT:** `🅒_NOW/CHECKLIST.md` — agent ZAWSZE pracuje wg niej
-- NEXT GOAL w STATE → krok w CHECKLIST
-- Po ukończeniu: odhacz + NEXT GOAL + proof
-- Max 1 IN PROGRESS naraz
+- `🅑_ROADMAP/TASKS/TASK-NNNN.md` przechowuje wymagania i datowane zdarzenia. Wybierz kolejny wolny numer, zachowaj historię i dopisuj sprostowania.
+- Każde zadanie ma nagłówek `# TASK-NNNN — Tytuł`, sekcje `## Wymagania pierwotne` i `## Zdarzenia` oraz co najmniej jedno zdarzenie `- YYYY-MM-DD | STATUS | Treść`.
+- Status ostatniego zdarzenia to OPEN, ACTIVE, DONE albo CANCELLED. OPEN i ACTIVE muszą mieć wiersz w spisie. DONE i CANCELLED można zdjąć ze spisu, zachowując dokument.
+- Jedna karta **AKTYWNE ZADANIE** wskazuje najwyżej jedno ACTIVE. Pola karty to ZADANIE, CEL, GOTOWE GDY, STAN, DALEJ, OGRANICZENIA i ŹRÓDŁA. Przy braku ACTIVE użyj `**ZADANIE:** NONE`.
+- [task_guard.py](task_guard.py) sprawdza staging przed commitem i pilnuje dopisywania historii. W klonie aktywuj go przez `git config --local core.hooksPath .githooks`, jeśli projekt nie używa własnego mechanizmu hooków.
 
-## 4. SKILL ROUTING (AUTOMATYCZNY)
+## 4. SKILLE NA ŻĄDANIE
 
-Agent decyduje SAM. Nie pyta usera. Sprawdzaj SEKWENCYJNIE — pierwszy match = odpal.
+Dobierz procedurę z `🅓_SYSTEM/SKILL/` po celu i triggerze. Zacznij od Brain_Storming przy nowych kierunkach, System_Architect przy zmianie architektury, Grill_Me przy ryzykownych decyzjach, Preflight przed publikacją i Reflect przy lekcji lub zamknięciu sesji.
 
-**Decision Tree:**
+## 5. STATE I HANDOFF
 
-| # | Warunek | Skill | Po zakończeniu |
-|---|---------|-------|----------------|
-| 0 | User KORYGUJE ("nie", "źle", "stop") | → REFLECT (lekcja→LESSONS) | wróć do routera |
-| 0.5 | Pytanie merytoryczne o fakt/koncept/technologię — NIE meta-praca projektu, NIE zawiera nowego źródła (ustępuje krokowi 10) | → CZYTAJ `🅓_SYSTEM/KNOWLEDGE/index.md` → match tematu → read `{temat}.md` → odpowiedz z cytatem. Brak matcha → zasugeruj krok 10 (ingest) | wróć do routera |
-| 1 | Nie wiem CO user chce | → CHECK_ME (wywiad) | wróć do routera |
-| 2 | Wiele opcji, kreatywna eksploracja | → BRAIN_STORMING | wróć do routera |
-| 3 | Architektura, decyzja techniczna | → SYSTEM_ARCHITECT (3 opcje→verdict) | wróć do routera |
-| 4 | Jasne AC, kodowanie >~20 linii / >1 plik | → AUTO_CODEX (auto-delegacja) | review → gate → commit |
-| 4b | Jasne AC, kodowanie <~20 linii / 1 plik | → CLAUDE WYKONAJ SAM | — |
-| 5 | CONF < 0.85, nieodwracalne, >50 linii | → GRILL_ME (stress-test) | — |
-| 6 | Output gotowy do deploy/review | → PREFLIGHT (gate) | — |
-| 7 | Prosty task, jasny cel | → WYKONAJ BEZ SKILLA | — |
-| 8 | User zamyka sesję ("sync_state", "koniec") | → REFLECT → SYNC_STATE | — |
-| 9 | Kontekst wymaga optymalizacji / agent się nie uczy | → CONTEXT_FORGE (LEAN + LEARN) | wróć do routera |
-| 10 | User przynosi źródło wiedzy / "sprawdź wiedzę" / co 5-10 sesji lint | → KNOWLEDGE_MANAGER (ingest + audyt KNOWLEDGE/) | wróć do routera |
-
-**Sygnały krok 0.5:** "co to jest X", "jak działa Y", pytanie o fakt/koncept/technologię domenową. **NIE** gdy: (a) pytanie dotyczy planu/decyzji/skilla/routingu/stanu projektu → router leci dalej; (b) pytanie zawiera link/plik/screenshot/cytat źródłowy → ustąp krokowi 10 (INGEST ma priorytet nad LOOKUP); (c) "pamiętasz jak/że..." → DECISIONS.md lub LESSONS.md, nie KNOWLEDGE. Guard 0 stron: sprawdź licznik w `🅓_SYSTEM/KNOWLEDGE/index.md §Statystyki` (SSOT, nie STATE który może być nieaktualny po mid-session ingest).
-**Sygnały krok 9:** "za dużo tokenów", ta sama korekta 2x, rehydrate > 6k tk, co 5-10 sesji.
-**Sygnały krok 10:** link/plik/screenshot/tekst od usera, "obczaj to", "co o tym sądzisz" + treść, "lint", "sprawdź wiedzę".
-
-**Zasady:**
-- Po skilla → wróć do routera (może odblokować następny)
-- Po implementacji, jeśli output wymaga walidacji → wróć do routera (trafi w krok 6 PREFLIGHT)
-- 1 skill naraz, 1 output, potem decyzja
-- Prosty task = zero skilli
-- Grill_Me (plan) BEFORE Preflight (output). Oba → Grill_Me FIRST
-- Expert_Council = opcjonalny overlay na dowolnym kroku, gdy agent potrzebuje drugiej opinii
-
-**Sygnały:**
-
-| Sygnał | Skill |
-|--------|-------|
-| Ogólnikowo, brak AC | Check_Me |
-| Wiele wariantów | Brain_Storming |
-| Nowy moduł, API, refaktor | System_Architect |
-| Jasny spec, "zbuduj" | Wykonaj / Fi deleguje |
-| Duża decyzja, CONF < 0.85 | Grill_Me |
-| Przed deploy | Preflight |
-| Korekta od usera | Reflect |
-| Zamknięcie sesji | Reflect → Sync |
-| Druga opinia | Expert_Council |
-| Agent się nie uczy / token bloat | Context_Forge |
-| Zmiana struktury plików, referencji, workflow | Workflow_Edit |
-| Nowe źródło wiedzy / link / "sprawdź wiedzę" / lint | Knowledge_Manager |
-
-**On-demand (poza routerem — agent lub Fi aktywuje ręcznie):**
-
-| Skill | Kiedy |
-|-------|-------|
-| Create_Skill | Tworzenie/instalacja nowego skilla |
-| DESIGN_ARSENAL | Zadanie UI/frontend — zasoby i referencje |
-
-**Pipeline (rzadko):** CHECK_ME → BRAIN_STORMING → SYSTEM_ARCHITECT → GRILL_ME → AUTO_CODEX (kodowanie) × N → PREFLIGHT → DEPLOY → REFLECT → SYNC → CONTEXT_FORGE (co 5-10 sesji) → KNOWLEDGE_MANAGER LINT (co 5-10 sesji, po FORGE)
-
-## 5. STATE FORMAT
-
-Zawsze: Timestamp UTC | TOP-10 FACTS (ze źródłem) | TOP-5 PROOFS (ścieżka) | TOP-3 BLOCKERS | NEXT GOAL (→CHECKLIST) | CONF | KNOWLEDGE: {{N}} stron → czytaj `index.md` on-demand (router krok 0.5) | LAST SESSION DELTA
-
-Typy blockerów: `DATA | TECH | PRODUCT | EXTERNAL | BUSINESS | LEGAL`
+STATE przechowuje aktualne fakty i maksymalnie trzy blokery. HANDOFF przechowuje kandydatów do integracji i wznowienie pracy. CHECKLIST wskazuje pełny dokument zadania.
 
 ## 6. ANTI-LOOP
 
-3× bez postępu → STOP + tabela: KROK | BLOCKER | PRÓBOWAŁEM | POTRZEBUJĘ | ALTERNATYWA
-Eskaluj do Fi. Nie kręć się w kółko.
+Przy ponownym niepowodzeniu zbierz dowód usterki i zmień podejście. Gdy zależność blokuje pracę, zapisz sposób wznowienia.
 
-## 7. POLITYKA COMMIT
+## 7. ENGINEERING GOVERNANCE
 
-**COMMIT:** zmiana kodu/config, DONE etap, SYNC_STATE, crash fix.
-**NO COMMIT:** read-only, eksploracja, niezakończone.
+- Polecenie Fi określa zakres. Review i audyt mają zakres odczytu. Wdrożenie i operacje destrukcyjne wymagają jawnej autoryzacji.
+- Przed zmianą sprawdź katalog główny, gałąź, stan pracy i źródłową kartę. Wykonaj test od wejścia używanego przez użytkownika.
+- Rozdziel implementację, review i weryfikację wyniku. Istotna zmiana kontraktu wymaga sprawdzenia trybu awarii oraz możliwości wycofania.
+- Dodawaj konkretne ścieżki do indeksu. Przed pushem sprawdź cel i unikaj przepisywania zdalnej historii.
+- Praca równoległa przechodzi przez osobne worktree. Przed scaleniem uzgodnij wspólne pliki, włącz bieżącą gałąź integracji i ponów testy.
 
-## 8. AGENT TEAMS
+## 8. PRACA RÓWNOLEGŁA
 
-**Trigger:** CONF < 0.70, złożony problem, milestone, pivot.
-**Skład:** 5-8 agentów (zawsze DEVIL_ADVOCATE + MARKET_FIT_ANALYST).
-**Output:** `🅔_STRATEGIA/<TOPIC>_AGENT_TEAMS_<YYYYMMDD>.md`
-**Flow:** pytanie → skład → werdykty → synteza → DECISIONS.md
-Mniejsze decyzje (3 soczewki) → skill `Expert_Council.md`.
+[HANDOFF](../../🅒_NOW/HANDOFF.md) opisuje zajęcie worktree, przekazanie gałęzi i odzyskiwanie sesji. Niezależne review dostaje konkretny cel, ścieżki i tryb odczytu.
 
-## 9. CONTEXT BUDGET
+## 9. BUDŻET KONTEKSTU
 
-| Operacja | ~Tokenów |
-|----------|----------|
-| REHYDRATE — pliki z listy | **~6 300 tk** (przed PB-2: ~9 800) — zmierzone 2026-07-30, `wc -w` × 1.35 |
-| REHYDRATE — **pełny start** | **~11 000 tk** (przed PB-2: ~14 500) — powyższe + `AGENTS.md` ~1 850 + workspace MEMORY ~2 900 (auto-wstrzykiwane). ⚠️ To jest liczba, którą trzeba porównywać z progiem 6k z §4 krok 9 — **próg jest przekroczony ~2×**, dalsze cięcie to T1 (PB-5) |
-| SYNC_STATE | ~300-500 tk |
-| Agent Teams | ~2 000-4 000 tk |
-| Expert Council | ~1 500-2 500 tk |
-
-**Anti-bloat:** max 5 linii logów/op | max 10 FACTS | max 15 DONE (→ARCHIVE) | referencuj pliki, nie kopiuj treść
+`python3 🅓_SYSTEM/AGENT/context_view.py measure` mierzy rzeczywiste bajty pakietu. Pełne źródła operacyjne otwieraj w chwili użycia.

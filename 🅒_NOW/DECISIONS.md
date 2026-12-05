@@ -60,3 +60,13 @@ rule: "Nie debatuj ponownie — jeśli temat był tu zdecydowany, agent czyta de
 6. CONF = confidence level (0.75-1.00; niska = decyzja może się zmienić)
 
 **Reguła systemowa:** Jeśli agent chce zmienić zdecydowany temat → MUSI najpierw przeczytać tę tabelę i uzasadnić DLACZEGO nowa informacja zmienia kalkulację.
+
+## D27 — Workframe na podstawie działającego FiAIOS (2026-12-05)
+
+Punkt odniesienia: FiAIOS `a483e23`, w tym `context_view.py`, CO_PILOT §3,
+`fi_start.sh`, `session_guard.py`, handoff i koordynacja z D145. Przeniesiono wzorzec:
+jedna komenda startu, selekcja sześciu źródeł, trwałe karty zadań i własne worktree
+dla pracy równoległej. Temple używa lokalnej dzierżawy katalogu i raportuje stan
+gałęzi z lokalnych refów Git. Integrację i konflikt równoległych zmian weryfikujemy
+na gałęzi zadaniowej. Bootstrap bierze jawnie wybrane pliki zamiast kopiować cały
+katalog z historią Git, stanem sesji i zbiorami badawczymi.

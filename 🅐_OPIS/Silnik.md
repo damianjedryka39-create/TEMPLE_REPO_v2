@@ -1,8 +1,5 @@
 # Silnik — jak agent działa
 
-> Procedury → `AGENTS.md` (rehydrate + skill map + SSOT) + `🅓_SYSTEM/AGENT/CO_PILOT.md` (router, sync, commit, token budget). Ten plik nie duplikuje — duplikacja była źródłem driftu (D9, D11, D14).
+Punktem wejścia jest [AGENTS.md](../AGENTS.md). `project_start.sh` składa mały kontekst i sprawdza worktree. Zadania i integracja są opisane w [CO_PILOT](../🅓_SYSTEM/AGENT/CO_PILOT.md) i [HANDOFF](../🅒_NOW/HANDOFF.md).
 
-**Pętla w jednym zdaniu:**
-`rehydrate → praca wg routera CO_PILOT §4 → sync_state CO_PILOT §2 → następna sesja`
-
-**Historia problemu (dlaczego TEMPLE odchudza):** `🅔_STRATEGIA/PROOFS/AGENT_QUALITY_20260418.md`
+Cykl pracy: rehydrate → zadanie → weryfikacja → sync_state → zamknięcie sesji.

@@ -17,3 +17,12 @@
 node_modules/
 .venv/
 __pycache__/
+
+# Local worktrees, leases and harness overrides
+/.claude/worktrees/
+/.claude/workframe/
+/.claude/settings.local.json
+/.claude/.reflect_done
+.env
+.env.*
+!.env.example
