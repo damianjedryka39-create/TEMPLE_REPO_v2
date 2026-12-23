@@ -111,7 +111,7 @@ class WorkframeTest(unittest.TestCase):
         self.assertIn("STAN PRACY: READY", self.start(root=project))
         self.assertIn("Marek", (project / "🅓_SYSTEM/AVATAR/Muaddib.md").read_text())
         for path in project.rglob("*"):
-            if path.is_file() and ".git" not in path.relative_to(project).parts:
+            if path.is_file() and path.suffix != ".pyc" and ".git" not in path.relative_to(project).parts:
                 self.assertNotRegex(path.read_text(), r"\bF[iI]\b|(?i:gofans|fi_?ai_?os|damian|/root/)", path)
 
     def test_conversation_keeps_lease_across_shells(self):
