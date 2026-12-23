@@ -6,8 +6,9 @@ Głos i format → [VOICE](../SOUL/VOICE.md). Dostosuj głębokość do ryzyka d
 
 ## 2. SYNC_STATE
 
+0. Wykonaj skill `Reflect.md`. Mocne sygnały zapisz od razu, bez pytania o zgodę, i podaj jednym zdaniem, co dopisałeś. Brak sygnałów to też poprawny wynik.
 1. Zweryfikuj wynik na normalnej ścieżce użycia. Zapisz polecenie, wynik i ograniczenia.
-2. Dopisz zdarzenie do zadania. Uaktualnij CHECKLIST, STATE i HANDOFF zgodnie z rzeczywistym stanem. Trwałą decyzję zapisz w DECISIONS, lekcję przez Reflect.
+2. Dopisz zdarzenie do zadania. Uaktualnij CHECKLIST, STATE i HANDOFF zgodnie z rzeczywistym stanem. Trwałą decyzję zapisz w DECISIONS.
 3. Przejrzyj diff i dodaj konkretne ścieżki. Zrób commit. Gdy polecenie obejmuje push, wypchnij właściwą gałąź i sprawdź ref na zdalnym serwerze.
 4. Zamknij własną sesję przez `worktree.py end`. Kandydat z gałęzi zadaniowej zostaje w HANDOFF aż do scalenia.
 
@@ -25,7 +26,7 @@ Dobierz procedurę z `🅓_SYSTEM/SKILL/` po celu i triggerze. Zacznij od Brain_
 
 ## 5. STATE I HANDOFF
 
-STATE przechowuje aktualne fakty i maksymalnie trzy blokery. HANDOFF przechowuje kandydatów do integracji i wznowienie pracy. CHECKLIST wskazuje pełny dokument zadania.
+STATE przechowuje aktualne fakty i maksymalnie trzy blokery. Bloker to sprawa, która dziś zatrzymuje pracę. Pozostałe otwarte sprawy zapisz w osobnej sekcji `## STANY OTWARTE`, bo sekcja blokerów ładuje się przy każdym starcie. HANDOFF przechowuje kandydatów do integracji i wznowienie pracy. CHECKLIST wskazuje pełny dokument zadania.
 
 ## 6. ANTI-LOOP
 

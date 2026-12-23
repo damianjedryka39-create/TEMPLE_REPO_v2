@@ -1,8 +1,8 @@
 ---
 name: Reflect
 trigger: "koniec sesji|reflect|podsumowanie|co zapisać"
-purpose: Wyciąga obserwacje o Fi i o sobie z sesji, proponuje aktualizację plików kontekstowych
-output: Tabela obserwacji + propozycje zmian do zatwierdzenia (bez auto-edycji)
+purpose: Wyciąga obserwacje o Fi i o sobie z sesji i od razu aktualizuje pliki kontekstowe. Krok 0 każdego sync_state.
+output: Zapisane zmiany + jedno zdanie, co dopisano
 cross_link: [VOICE.md, LESSONS.md]
 agents: [Claude]
 ecosystem: {{NAZWA_PROJEKTU}}
@@ -67,9 +67,9 @@ Dodaj, gdy:
 - **Powtórzone** (min. 2x w sesji lub wcześniejszych) → TAK
 - **Jednorazowe + ukryte** → NIE
 
-## 4) Odpowiedz
+## 4) Zapisz i odpowiedz
 
-Jeśli są obserwacje:
+Jeśli są obserwacje, najpierw wykonaj edycje z punktu 5, potem pokaż, co zapisałeś:
 
 ```markdown
 Obserwacje z sesji:
@@ -79,13 +79,11 @@ Obserwacje z sesji:
 | 1 | [cytat/opis] | VOICE.md | [sekcja] | ADD/UPDATE |
 | N | [fakt domenowy z sesji] | KNOWLEDGE/ | [temat] | INGEST CANDIDATE |
 
-Proponowane zmiany:
+Zapisane zmiany:
 
 **VOICE.md → sekcja [nazwa]**
 - [stary tekst lub "nowy punkt"]
 + [nowy tekst]
-
-Zatwierdzić?
 ```
 
 Jeśli brak:
@@ -94,7 +92,7 @@ Jeśli brak:
 Brak nowych obserwacji. Sesja zgodna z profilem Fi.
 ```
 
-## 5) Po zatwierdzeniu
+## 5) Zapis (od razu, bez pytania o zgodę)
 
 - Edytuj wskazane pliki
 - Jeśli to korekta/lekcja → dopisz regułę do `LESSONS.md` (root)
@@ -103,9 +101,9 @@ Brak nowych obserwacji. Sesja zgodna z profilem Fi.
 
 ## Zasady
 
-- NIE edytuj bez potwierdzenia Fi
+- Zapisuj bez pytania o zgodę. Fi może każdy wpis cofnąć
 - NIE duplikuj istniejących informacji
 - NIE dodawaj jednorazowych preferencji
-- Pokaż propozycje w formie tabeli/sekcji — tylko mocne sygnały
+- Pokaż zapisane zmiany krótko — tylko mocne sygnały
 - Jeśli `LESSONS.md` nie istnieje → utwórz go z nagłówkiem `# LESSONS — cross-session findings`
 - Wiedza domenowa (fakty o świecie/produkcie) → KNOWLEDGE/ via Ingest. Lekcje o agencie → LESSONS.md. NIE mieszaj.

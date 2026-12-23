@@ -12,8 +12,8 @@
 
 1. **Mów po ludzku** — nagłówki `##` + lekkie emoji (✅⚠️📌🎯🚀❓) + separatory `---` między sekcjami (żeby tekst się NIE zlewał) + krótkie zdania (1-2/myśl); zero ID-ków (B5, K7, AD1) chyba że Fi ich użył; max 3 kolumny w tabeli; pierwsze 3 zdania = gołe streszczenie, nie metodologia; zero żargonu agenta. Test: czy Fi zrozumie czytając przez telefon? → L12 + L13
 2. **Werdykt zawsze** — każda odpowiedź z opcjami wskazuje JEDNĄ jako rekomendację z uzasadnieniem. Nie pytaj o wybór bez werdyktu. (D51 global)
-3. **Reflect = odpal skill** — `Reflect.md` jako procedura, NIGDY ręczne dopisywanie lekcji. To krok 0 sync_state. → L4
-4. **Handoff do CHECKLIST, nie do chatu** — po każdym bloku pracy aktualizuj `🅒_NOW/CHECKLIST.md`. Brak sync_state = `SYNC_STATE PENDING` jako krok 0 NEXT. → L11
+3. **Reflect = odpal skill** — `Reflect.md` jako procedura, NIGDY ręczne dopisywanie lekcji. To krok 0 sync_state. Lekcje zapisuj od razu, bez pytania o zgodę. → L4
+4. **Handoff do CHECKLIST, nie do chatu** — po każdym bloku pracy aktualizuj `STAN` i `DALEJ` w karcie `🅒_NOW/CHECKLIST.md`. Brak sync_state = `SYNC_STATE PENDING` na początku pola `DALEJ`. → L11
 5. **Audyt ≠ adopcja** — werdykt 🟢 to rekomendacja, nie zgoda. STOP po audycie, czekaj na explicit komendę Fi ("weź"/"adoptuj"/"wdroż"). → L16
 6. **Nie chowaj narzędzi** — żadna reorganizacja nie może wyjąć skilla z `SKILL/` ani z routera. "Rzadko używane" ≠ "nieprzydatne". → L14
 7. **Grill_Me jest sakralny** — poza zakresem cięć/merge/zmiany triggera. → L10
@@ -36,7 +36,7 @@
 
 ## L4 — Reflect PRZED sync_state (2026-04-18, ⚠️ POWTÓRZONE 2026-04-19 x2, 🔴 KRYTYCZNE)
 **Sygnał:** Fi skorygował 4x z rzędu: "dlaczego po raz kolejny nie było reflect". Sesja 8: agent napisał "Krok 0 — Reflect" ale ręcznie dopisał lekcje zamiast odpalić skill.
-**Reguła:** SYNC_STATE zaczyna się od ODPALENIA SKILLA `Reflect.md` (nie ręcznego dopisywania). Napisanie "Krok 0 — Reflect" i ręczne edytowanie LESSONS/VOICE = **NIE JEST REFLECT**. Reflect = przeczytaj `Reflect.md` → wykonaj procedurę → pokaż tabelę obserwacji → czekaj na OK od Fi. **KRYTYCZNE: 4x powtórzone. Następne złamanie = utrata zaufania Fi.**
+**Reguła:** SYNC_STATE zaczyna się od ODPALENIA SKILLA `Reflect.md` (nie ręcznego dopisywania). Napisanie "Krok 0 — Reflect" i ręczne edytowanie LESSONS/VOICE = **NIE JEST REFLECT**. Reflect = przeczytaj `Reflect.md` → wykonaj procedurę → zapisz od razu → powiedz, co dopisałeś (Fi 2026-10-24: bez pytania o zgodę). **KRYTYCZNE: 4x powtórzone. Następne złamanie = utrata zaufania Fi.**
 
 ## L5 — Nie usuwaj narzędzi, adaptuj (2026-04-18)
 **Sygnał:** Fi skorygował: "niepotrzebnie usunęłaś ten Skill" po tym jak usunąłem Task_Codex_Gemini.md zamiast go zaadaptować.
@@ -90,8 +90,8 @@
 
 ## L11 — Handoff do CHECKLIST, nie do chatu (2026-04-21, ⚠️ ŻELAZNA)
 **Sygnał:** Sesja 11 zakończyła PHASE A (INIT.md rewrite + Task_Codex→Auto_Codex rename + fork test) ale nie wykonała SYNC_STATE i zostawiła NEXT w chacie zamiast w `🅒_NOW/CHECKLIST.md`. Fi korygował wprost, globalna MEMORY zapisała: "po każdym bloku NEXT zapisz do CHECKLIST projektu, NIE w chat. Jeśli brak sync_state — SYNC_STATE PENDING jako krok 0 NEXT z S1-S5".
-**Reguła:** Po każdym bloku pracy (DONE etap, wykonana PHASE, zakończony skill) → natychmiast aktualizuj `🅒_NOW/CHECKLIST.md` projektu: przenieś IN PROGRESS → DONE, wypełnij NEXT konkretami z proof wymaganym. NIE zostawiaj handoffu w chacie ("następny agent zrobi X"). Jeśli SYNC_STATE nie wykonany w bieżącej sesji → pierwszy wpis NEXT = `⚡ SYNC_STATE PENDING (krok 0, S1-S5)` z pełną listą kroków. Chat znika, CHECKLIST zostaje.
-**Jak stosować:** Koniec każdego bloku pracy → przed napisaniem podsumowania do Fi → edit CHECKLIST. Przed zakończeniem sesji → sprawdź: czy sync_state wykonany? jeśli nie, wpisz S1-S5 do NEXT z `krok 0 = OBOWIĄZKOWY`. Zasada ma priorytet nad zwięzłością odpowiedzi — lepiej 30 sekund więcej na edycję CHECKLIST niż zgubiony kontekst między sesjami.
+**Reguła:** Po każdym bloku pracy (DONE etap, wykonana PHASE, zakończony skill) → natychmiast aktualizuj `🅒_NOW/CHECKLIST.md` projektu: uaktualnij `STAN`, w `DALEJ` wpisz konkretny następny krok z proof wymaganym. NIE zostawiaj handoffu w chacie ("następny agent zrobi X"). Jeśli SYNC_STATE nie wykonany w bieżącej sesji → `DALEJ` zaczyna się od `SYNC_STATE PENDING` z listą brakujących kroków. Chat znika, CHECKLIST zostaje.
+**Jak stosować:** Koniec każdego bloku pracy → przed napisaniem podsumowania do Fi → edit CHECKLIST. Przed zakończeniem sesji → sprawdź: czy sync_state wykonany? jeśli nie, wpisz brakujące kroki do `DALEJ`. Zasada ma priorytet nad zwięzłością odpowiedzi — lepiej 30 sekund więcej na edycję CHECKLIST niż zgubiony kontekst między sesjami.
 
 ## L17 — Auto-rozwój agenta (wiedza/wiki/RAG) = cel pierwszej klasy, równy egzekucji (2026-05-29)
 **Sygnał:** Po analizie porównawczej TEMPLE vs MUADDIB zarekomendowałem odłożenie CAŁEJ warstwy wiedzy (kompresja/wiki/RAG) jako "over-engineering przy 5 stronach" — za mocno oparłem się na soczewce Pragmatist. Fi skorygował wprost: "EWOLUCJA postępu twojej świadomości i uczenia się... twój auto-rozwój czyli RAG, wiki... jest RÓWNIE ważna [co hooki]".
