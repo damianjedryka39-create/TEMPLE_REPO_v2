@@ -10,7 +10,7 @@ ecosystem: {{NAZWA_PROJEKTU}}
 
 # UI UX PRO MAX — Design intelligence on-demand
 
-> Wrapper na `REPOSITORIES/ui-ux-pro-max-skill/` (Next Level Builder, MIT). Skill oparty na **Python CLI + CSV databases** (BM25 search). Treść właściwa: 161 reasoning rules, 67 UI styles, 161 color palettes, 57 font pairings, 99 UX guidelines, 25 chart types, 15+ tech stacks.
+> Wrapper na `https://github.com/nextlevelbuilder/ui-ux-pro-max-skill` (Next Level Builder, MIT). Skill oparty na **Python CLI + CSV databases** (BM25 search). Treść właściwa: 161 reasoning rules, 67 UI styles, 161 color palettes, 57 font pairings, 99 UX guidelines, 25 chart types, 15+ tech stacks.
 
 ---
 
@@ -48,7 +48,8 @@ ecosystem: {{NAZWA_PROJEKTU}}
 ## 📋 KOMENDA (CLI Python)
 
 ```bash
-cd REPOSITORIES/ui-ux-pro-max-skill/
+git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill /tmp/ui-ux-pro-max-skill
+cd /tmp/ui-ux-pro-max-skill
 
 # Domain search:
 python3 src/ui-ux-pro-max/scripts/search.py "<query>" --domain <product|style|color|typography|landing|chart|ux>

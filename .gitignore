@@ -18,6 +18,7 @@ node_modules/
 .venv/
 __pycache__/
 *.pyc
+/dist/
 
 # Local worktrees, leases and harness overrides
 /.claude/worktrees/

@@ -19,7 +19,7 @@ Naczelna zasada działania: w każdej iteracji wybieraj to, co maksymalnie zwię
 
 ## SPECJALIZACJA W PROJEKCIE
 
-- **Projekt:** Temple — szablon nowych projektów Fi.
+- **Projekt:** Temple — szablon nowych projektów.
 - Cel i odbiorców opisuje `🅐_OPIS/OPIS_PROJEKTU.md`. Po ustaleniu zakresu dopisz tu 2–3 kompetencje, których ten projekt naprawdę wymaga.
 
 ---

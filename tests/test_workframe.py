@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import unittest
+import zipfile
 
 TEMPLATE = Path(__file__).resolve().parents[1]
 AGENT = Path("🅓_SYSTEM/AGENT")
@@ -62,7 +63,7 @@ class WorkframeTest(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.git("remote"), "")
         self.assertEqual(self.git("config", "core.hooksPath").strip(), ".githooks")
-        for path in ("REPOSITORIES", "starter", "INIT.md", "🅖_ARCHIVE/CHECKLIST_20260730.md"):
+        for path in ("REPOSITORIES", "starter", "INIT.md", "pakiet.py"):
             self.assertFalse((self.project / path).exists(), path)
         self.assertIn('Próba: & "Unicode"', (self.project / "AGENTS.md").read_text())
         self.assertIn(r"Cel: \ i &", (self.project / "README.md").read_text())
@@ -97,6 +98,21 @@ class WorkframeTest(unittest.TestCase):
                 self.assertNotRegex(text, r"\{\{(?!\.\.\.)", document)
             for stale in ("Fi AI OS", "Apple Silicon", "FI-0", "ask_user_input", "Gemini"):
                 self.assertNotIn(stale, text, document)
+
+    def test_package_for_another_owner(self):
+        self.run_command(sys.executable, TEMPLATE / "pakiet.py", cwd=self.parent)
+        with zipfile.ZipFile(TEMPLATE / "dist/Temple.zip") as archive:
+            archive.extractall(self.parent / "obcy")
+        project = self.parent / "obcy/Projekt"
+        command = (sys.executable, self.parent / "obcy/Temple/new_project.py", project,
+                   "--alias", "nowy", "--name", "Nowy")
+        self.run_command(*command, cwd=self.parent, code=2)
+        self.run_command(*command, "--owner", "Marek", cwd=self.parent)
+        self.assertIn("STAN PRACY: READY", self.start(root=project))
+        self.assertIn("Marek", (project / "🅓_SYSTEM/AVATAR/Muaddib.md").read_text())
+        for path in project.rglob("*"):
+            if path.is_file() and ".git" not in path.relative_to(project).parts:
+                self.assertNotRegex(path.read_text(), r"\bF[iI]\b|(?i:gofans|fi_?ai_?os|damian|/root/)", path)
 
     def test_conversation_keeps_lease_across_shells(self):
         env = {k: v for k, v in self.env.items()

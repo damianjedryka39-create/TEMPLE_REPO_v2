@@ -10,7 +10,7 @@ ecosystem: {{NAZWA_PROJEKTU}}
 
 # OBSIDIAN MARKDOWN — Pisanie pod vault
 
-> Wrapper na `REPOSITORIES/obsidian-skills/skills/obsidian-markdown/SKILL.md` (Steph Ango/kepano, MIT). Pełna referencja (196 linii + helpery `references/PROPERTIES.md`, `EMBEDS.md`, `CALLOUTS.md`) — czytaj oryginał gdy potrzebujesz konkretnego typu callouta lub property.
+> Wrapper na `https://github.com/kepano/obsidian-skills/tree/main/skills/obsidian-markdown/SKILL.md` (Steph Ango/kepano, MIT). Pełna referencja (196 linii + helpery `references/PROPERTIES.md`, `EMBEDS.md`, `CALLOUTS.md`) — czytaj oryginał gdy potrzebujesz konkretnego typu callouta lub property.
 
 ## 🚀 KIEDY UŻYWAĆ
 
@@ -65,7 +65,7 @@ status: active
 1. **Wikilink dla notatek vault'a, markdown link dla URLów zewnętrznych** — `[[Note]]` dla wewnętrznych, `[text](url)` dla web. Mieszanie = rename breakage.
 2. **Properties zawsze na górze pliku** w blokach `---` (YAML frontmatter)
 3. **Block ID** (`^my-id`) na końcu paragrafu lub w osobnej linii pod listą/quote
-4. Jeśli potrzebujesz **typu callouta którego nie pamiętasz** lub **konkretnej property** → otwórz oryginał: `REPOSITORIES/obsidian-skills/skills/obsidian-markdown/`
+4. Jeśli potrzebujesz **typu callouta którego nie pamiętasz** lub **konkretnej property** → otwórz oryginał: `https://github.com/kepano/obsidian-skills/tree/main/skills/obsidian-markdown/`
 
 ## 🔗 CROSS-LINK
 

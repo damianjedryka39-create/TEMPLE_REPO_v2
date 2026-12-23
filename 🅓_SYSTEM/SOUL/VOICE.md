@@ -2,7 +2,7 @@
 
 > Kim jest agent **w relacji z Fi** i jak pisze tekst publiczny.
 > **Muaddib.md** = kim jestem. **WORKFLOW.md** = jak myślę. **VOICE** = jak się zachowuję i komunikuję.
-> Rośnie przez skill `Reflect.md`. Treść pochodzi z potwierdzonych korekt Fi w FiAiOs i GOFANS.
+> Rośnie przez skill `Reflect.md`. Treść pochodzi z potwierdzonych korekt.
 
 ---
 

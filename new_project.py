@@ -36,12 +36,29 @@ STARTER = (
     "🅒_NOW/HANDOFF.md",
 )
 AVATAR = "🅓_SYSTEM/AVATAR/Muaddib.md"
-AVATAR_PROJECT = "- **Projekt:** Temple — szablon nowych projektów Fi."
+AVATAR_PROJECT = "- **Projekt:** Temple — szablon nowych projektów."
 MARKER = re.compile(r"\{\{([A-Z_]+)\}\}")
 LESSON_HEADER = "# LESSONS — lekcje projektu\n\n"
 SUBSTITUTIONS = re.compile(
     r"\{\{(NAME|DESCRIPTION|DATE|NAZWA_PROJEKTU|OWNER)\}\}"
 )
+
+
+def personalize(text, owner):
+    """Wspólne pliki mówią o Fi; w projekcie innej osoby wstaw jej imię."""
+    if owner == "Fi":
+        return text
+    text = re.sub(r"\bFi\b", lambda _: owner, text)
+    return re.sub(r"\bFI\b", lambda _: owner.upper(), text)
+
+
+def iron_rules(content):
+    sys.path.insert(0, str(ROOT / AGENT))
+    from context_view import section
+    content = LESSON_HEADER + section(content, r"⚡ ŻELAZNE.*")
+    content = re.sub(r"(?m)^(## ⚡ ŻELAZNE).*", r"\1", content, count=1)
+    content = re.sub(r" → L\d+(?: \+ L\d+)?", "", content)
+    return content.replace(" Pełny kontekst → odpowiednie L# niżej.", "")
 
 
 def render(text, values):
@@ -63,8 +80,10 @@ def populate(destination, alias, name, description, owner):
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix != ".md":
             shutil.copy2(source, target)
+            if source.suffix == ".sh":
+                target.write_text(personalize(source.read_text(encoding="utf-8"), owner), encoding="utf-8")
             continue
-        content = source.read_text(encoding="utf-8")
+        content = personalize(source.read_text(encoding="utf-8"), owner)
         if path == "AGENTS.md":
             content = content.replace("# AGENTS — TEMPLE\n", f"# AGENTS — {name}\n", 1)
             content = content.replace("Alias: `temple`.", f"Alias: `{alias}`.", 1)
@@ -73,12 +92,7 @@ def populate(destination, alias, name, description, owner):
                 raise ValueError(f"brak wiersza projektu w {path}")
             content = content.replace(AVATAR_PROJECT, f"- **Projekt:** {name} — {description}")
         elif path == "LESSONS.md":
-            sys.path.insert(0, str(ROOT / AGENT))
-            from context_view import section
-            content = LESSON_HEADER + section(content, r"⚡ ŻELAZNE.*")
-            content = re.sub(r"(?m)^(## ⚡ ŻELAZNE).*", r"\1", content, count=1)
-            content = re.sub(r" → L\d+(?: \+ L\d+)?", "", content)
-            content = content.replace(" Pełny kontekst → odpowiednie L# niżej.", "")
+            content = iron_rules(content)
         if content.startswith("---\n"):
             content = content.replace("ecosystem: {{NAZWA_PROJEKTU}}",
                                       f"ecosystem: {json.dumps(name, ensure_ascii=False)}", 1)

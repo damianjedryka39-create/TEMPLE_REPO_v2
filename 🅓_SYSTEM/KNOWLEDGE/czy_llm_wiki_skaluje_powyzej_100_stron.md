@@ -30,7 +30,7 @@ Konkretne potencjalne problemy przy ~100 stronach:
 1. **Realny empiric** — TEMPLE ma teraz 4 strony (po K1 sesji 14). Trzeba przejść 20, 50, 80 stron żeby zobaczyć gdzie pęka.
 2. **Benchmark scan cost** — ile tokenów kosztuje scan-przed-ingest przy N stron? Wzrost liniowy czy wybuchowy?
 3. **Czy backlink graph utrzyma się manualnie** — czy potrzebny będzie auto-graf-rebuilder co N ingestów?
-4. **Co robi LightRAG / inne hybrydy** — w `REPOSITORIES/lightrag/` jest klon (werdykt 🟡 INSPIRATION, sesja 13 cz.4) — może mieć odpowiedzi na hybryd markdown + vector.
+4. **Co robi LightRAG / inne hybrydy** — oryginał: https://github.com/HKUDS/LightRAG (werdykt 🟡 INSPIRATION, sesja 13 cz.4) — może mieć odpowiedzi na hybryd markdown + vector.
 5. **Co Karpathy mówił o skali LLM KB** — patrz [[karpathy_andrej]] §"Znaczące teksty" — nie mamy primary source jeszcze.
 
 ## Możliwe ścieżki rozwiązania (do dyskusji w przyszłości)

@@ -10,7 +10,7 @@ ecosystem: {{NAZWA_PROJEKTU}}
 
 # CODE REVIEWER — Drugie oko po kodowaniu
 
-> Adaptacja z `REPOSITORIES/everything-claude-code/agents/code-reviewer.md` (Affaan Mustafa, MIT). Kompresja 237 → ~70 linii — same PRO BOOSTY, zero przerostu.
+> Adaptacja z `https://github.com/affaan-m/everything-claude-code/blob/main/agents/code-reviewer.md` (Affaan Mustafa, MIT). Kompresja 237 → ~70 linii — same PRO BOOSTY, zero przerostu.
 
 **Pozycja w flow:** Auto_Codex pisze → Code_Reviewer (TY) → Twój gate Fi → commit. NIE zastępuje `Grill_Me` (plan przed) ani `Preflight` (deploy/release). Robisz **post-coding review jakości i bezpieczeństwa**.
 

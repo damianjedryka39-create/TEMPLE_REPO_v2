@@ -10,7 +10,7 @@ ecosystem: {{NAZWA_PROJEKTU}}
 
 # JSON CANVAS — Visual notes/mapy
 
-> Wrapper na `REPOSITORIES/obsidian-skills/skills/json-canvas/SKILL.md` (Steph Ango/kepano, MIT). Pełna referencja (244 linii) — czytaj gdy potrzebujesz wszystkich typów node'ów (group, link node) lub edge styling (sides, labels).
+> Wrapper na `https://github.com/kepano/obsidian-skills/tree/main/skills/json-canvas/SKILL.md` (Steph Ango/kepano, MIT). Pełna referencja (244 linii) — czytaj gdy potrzebujesz wszystkich typów node'ów (group, link node) lub edge styling (sides, labels).
 
 ## 🚀 KIEDY UŻYWAĆ
 

@@ -10,7 +10,7 @@ ecosystem: {{NAZWA_PROJEKTU}}
 
 # DEFUDDLE — Token-saver dla web extraction
 
-> Adopcja z `REPOSITORIES/obsidian-skills/skills/defuddle/SKILL.md` (Steph Ango/kepano, MIT). Treść skondensowana — pełna referencja w pliku oryginalnym.
+> Adopcja z `https://github.com/kepano/obsidian-skills/tree/main/skills/defuddle/SKILL.md` (Steph Ango/kepano, MIT). Treść skondensowana — pełna referencja w pliku oryginalnym.
 
 ## 🚀 KIEDY UŻYWAĆ
 
