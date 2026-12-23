@@ -47,7 +47,10 @@ def main():
     target = ROOT / "dist/Temple.zip"
     files = {"README.md": README}
     for path in (*SHARED, *(f"starter/{name}" for name in STARTER), "new_project.py"):
-        text = (ROOT / path).read_text(encoding="utf-8")
+        source = ROOT / path
+        if not source.is_file() or source.resolve() != source:
+            raise SystemExit(f"PAKIET: BLOCKED — brak zwykłego pliku: {source}")
+        text = source.read_text(encoding="utf-8")
         if path == "LESSONS.md":
             text = iron_rules(text)
         elif path.endswith("CO_PILOT.md"):

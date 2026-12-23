@@ -118,6 +118,9 @@ def main():
     for value in (args.name, args.description, args.owner):
         if not value.strip() or len(value.splitlines()) != 1 or MARKER.search(value):
             parser.error("nazwa, opis i właściciel muszą być pojedynczą, niepustą linią")
+    # Imię trafia też do komunikatów w hookach Bash, więc bez znaków powłoki.
+    if not re.fullmatch(r"\w[\w .'-]*", args.owner):
+        parser.error("--owner może zawierać litery, cyfry, spację, kropkę, myślnik i apostrof")
     try:
         if target.exists() or target.is_symlink():
             raise ValueError(f"katalog docelowy już istnieje: {target}")

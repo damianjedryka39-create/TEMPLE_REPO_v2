@@ -79,3 +79,9 @@ projektów. Procedura worktree mieszka w CO_PILOT §8. Model pracy pozostaje z F
 i jeden właściciel głównego katalogu. Notatki sesji i scalacz z GOFANS nie weszły, bo rozwiązują
 kolizje wielu stałych sesji, których nowy projekt nie ma. Auto_Codex i Code_Reviewer zostają
 w Temple, ale nie trafiają do projektów: ich progi i role są starsze niż CO_PILOT §10.
+
+## D29 — Inne osoby dostają paczkę, nie repozytorium (2026-12-23)
+
+Historia Git i LESSONS zawierają prywatne notatki Fi, więc Temple wychodzi na zewnątrz tylko jako
+wynik `pakiet.py`. Imię właściciela podaje odbiorca przez `--owner`. Pseudonim „Fi” zostaje w plikach
+paczki jako znacznik, który generator zamienia na imię odbiorcy.

@@ -107,6 +107,8 @@ class WorkframeTest(unittest.TestCase):
         command = (sys.executable, self.parent / "obcy/Temple/new_project.py", project,
                    "--alias", "nowy", "--name", "Nowy")
         self.run_command(*command, cwd=self.parent, code=2)
+        for owner in ("Anna $(touch x)", 'A" ; id', "A`id`"):
+            self.run_command(*command, "--owner", owner, cwd=self.parent, code=2)
         self.run_command(*command, "--owner", "Marek", cwd=self.parent)
         self.assertIn("STAN PRACY: READY", self.start(root=project))
         self.assertIn("Marek", (project / "🅓_SYSTEM/AVATAR/Muaddib.md").read_text())

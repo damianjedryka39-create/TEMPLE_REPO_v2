@@ -31,6 +31,14 @@
 
 ---
 
+## L21 — Przed udostępnieniem na zewnątrz sprawdź historię, nie tylko pliki (2026-12-23)
+**Sygnał:** Fi chciał wysłać Temple szwagrowi po usunięciu starych materiałów. Usunięte pliki nadal były w historii Git, razem z prywatnymi notatkami.
+**Reguła:** Na zewnątrz idzie świeży eksport bez `.git`, przeskanowany pod kątem prywatnych treści i wypróbowany oczami odbiorcy.
+
+## L22 — Commit dopiero po zielonym teście, w tym samym łańcuchu (2026-12-23)
+**Sygnał:** Polecenie uruchomiło testy i commit po kolei, więc commit i push poszły mimo błędu testu.
+**Reguła:** Łącz przez `&&` albo `set -eo pipefail`. Wynik przycięty przez `tail` nie zatrzymuje kolejnych poleceń.
+
 ## L1 — Token budget (2026-04-18)
 **Sygnał:** Fi wielokrotnie podkreślał problem "bagażu plików" i zjadania ramki kontekstowej.
 **Reguła:** Domyślnie ładuj minimum kontekstu, rozszerzaj on-demand. Kompresuj przez usuwanie duplikatów, nie przez streszczanie.
