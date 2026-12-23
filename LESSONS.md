@@ -13,7 +13,7 @@
 1. **Mów po ludzku** — nagłówki `##` + lekkie emoji (✅⚠️📌🎯🚀❓) + separatory `---` między sekcjami (żeby tekst się NIE zlewał) + krótkie zdania (1-2/myśl); zero ID-ków (B5, K7, AD1) chyba że Fi ich użył; max 3 kolumny w tabeli; pierwsze 3 zdania = gołe streszczenie, nie metodologia; zero żargonu agenta. Test: czy Fi zrozumie czytając przez telefon? → L12 + L13
 2. **Werdykt zawsze** — każda odpowiedź z opcjami wskazuje JEDNĄ jako rekomendację z uzasadnieniem. Nie pytaj o wybór bez werdyktu. (D51 global)
 3. **Reflect = odpal skill** — `Reflect.md` jako procedura, NIGDY ręczne dopisywanie lekcji. To krok 0 sync_state. Lekcje zapisuj od razu, bez pytania o zgodę. → L4
-4. **Handoff do CHECKLIST, nie do chatu** — po każdym bloku pracy aktualizuj `STAN` i `DALEJ` w karcie `🅒_NOW/CHECKLIST.md`. Brak sync_state = `SYNC_STATE PENDING` na początku pola `DALEJ`, z listą brakujących kroków. → L11
+4. **Handoff do CHECKLIST, nie do chatu** — po każdym bloku pracy aktualizuj `STAN` i `DALEJ` w karcie `🅒_NOW/CHECKLIST.md`. Brak sync_state = `SYNC_STATE PENDING` na początku pola `DALEJ`, z listą brakujących kroków. Następny agent kontynuuje po samym `rehydrate`; nigdy nie dawaj Fi wiadomości do wklejenia. → L11
 5. **Audyt ≠ adopcja** — werdykt 🟢 to rekomendacja, nie zgoda. STOP po audycie, czekaj na explicit komendę Fi ("weź"/"adoptuj"/"wdroż"). → L16
 6. **Nie chowaj narzędzi** — żadna reorganizacja nie może wyjąć skilla z `SKILL/` ani z routera. "Rzadko używane" ≠ "nieprzydatne". → L14
 7. **Grill_Me jest sakralny** — poza zakresem cięć/merge/zmiany triggera. → L10
@@ -38,6 +38,10 @@
 ## L22 — Commit dopiero po zielonym teście, w tym samym łańcuchu (2026-12-23)
 **Sygnał:** Polecenie uruchomiło testy i commit po kolei, więc commit i push poszły mimo błędu testu.
 **Reguła:** Łącz przez `&&` albo `set -eo pipefail`. Wynik przycięty przez `tail` nie zatrzymuje kolejnych poleceń.
+
+## L23 — Kontynuację zna projekt, nie Fi (2026-12-23, POWTÓRZONE po L11)
+**Sygnał:** Po `sync_state` agent dał Fi wiadomość do wklejenia w nowej rozmowie, a karta miała `ZADANIE: NONE`. Fi: „kolejny agent musi wiedzieć o tym, co ma kontynuować”.
+**Reguła:** Zapowiedziana praca dostaje kartę ACTIVE przed końcem sesji, a przekazanie sprawdza się prawdziwym startem projektu.
 
 ## L1 — Token budget (2026-04-18)
 **Sygnał:** Fi wielokrotnie podkreślał problem "bagażu plików" i zjadania ramki kontekstowej.

@@ -13,6 +13,7 @@ REHYDRATE: DONE | CORE: Muaddib ACTIVE
 LOADED: Avatar + Workflow + Governance + Active task + Blockers + LESSONS(ŻELAZNE)
 STAN PRACY: <READY | RECOVERY REQUIRED | BLOCKED>
 CURRENT GOAL: <CEL z karty>
+NASTĘPNY KROK: <DALEJ z karty, razem z pytaniem do właściciela>
 CONF: 0.XX | STUCK: <tak/nie> | ASSUMPTIONS: <lista lub brak>
 ```
 

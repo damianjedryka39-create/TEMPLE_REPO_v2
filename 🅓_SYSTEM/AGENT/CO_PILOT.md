@@ -14,7 +14,8 @@ Głos i format → [VOICE](../SOUL/VOICE.md). Dostosuj głębokość do ryzyka d
 1. Zweryfikuj wynik na normalnej ścieżce użycia. Zapisz polecenie, wynik i ograniczenia.
 2. Dopisz zdarzenie do zadania. Uaktualnij CHECKLIST, STATE i HANDOFF zgodnie z rzeczywistym stanem. Trwałą decyzję zapisz w DECISIONS.
 3. Przejrzyj diff i dodaj konkretne ścieżki. Zrób commit. Gdy polecenie obejmuje push, wypchnij właściwą gałąź i sprawdź ref na zdalnym serwerze.
-4. Zamknij własną sesję przez `worktree.py end`. Kandydat z gałęzi zadaniowej zostaje w HANDOFF aż do scalenia.
+4. **Sprawdź przekazanie:** `python3 🅓_SYSTEM/AGENT/context_view.py core` ma pokazać w karcie prawdziwy następny krok. Niedokończona lub zapowiedziana praca = karta ACTIVE z celem, plikami, krokami i pytaniami do Fi. `NONE` tylko wtedy, gdy naprawdę nic nie czeka. Nie dawaj Fi tekstu do wklejenia.
+5. Zamknij własną sesję przez `worktree.py end`. Kandydat z gałęzi zadaniowej zostaje w HANDOFF aż do scalenia.
 
 ## 3. SYSTEM CHECKLISTY
 
@@ -89,7 +90,7 @@ Dzierżawa działa w komendach workframe; edytory i zwykły Git jej nie widzą.
 
 ## 9. BUDŻET KONTEKSTU
 
-`python3 🅓_SYSTEM/AGENT/context_view.py measure` mierzy rzeczywiste bajty pakietu. Pełne źródła operacyjne otwieraj w chwili użycia. Najpierw szukaj, potem czytaj potrzebny fragment. Jedna rozmowa = jeden temat. Proponując nową rozmowę, daj Fi gotową pierwszą wiadomość do wklejenia.
+`python3 🅓_SYSTEM/AGENT/context_view.py measure` mierzy rzeczywiste bajty pakietu. Pełne źródła operacyjne otwieraj w chwili użycia. Najpierw szukaj, potem czytaj potrzebny fragment. Jedna rozmowa = jeden temat. Kontynuację zapisujesz w karcie (§2), a Fi wpisuje tylko `rehydrate <alias>`.
 
 ## 10. CODE REVIEW I ILOŚĆ SPRAWDZANIA
 
