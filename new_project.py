@@ -16,23 +16,27 @@ SKILLS = "🅓_SYSTEM/SKILL"
 SHARED = (
     ".gitignore", ".githooks/pre-commit", ".claude/settings.json",
     ".claude/hooks/block-secrets.sh", ".claude/hooks/block-destructive.sh",
-    ".claude/hooks/block-git-add-all.sh", "AGENTS.md", "CONSTITUTION.md",
+    ".claude/hooks/block-git-add-all.sh", "AGENTS.md",
     "LESSONS.md", "_TEMPLATE_SKILL.md",
     f"{AGENT}/CO_PILOT.md", f"{AGENT}/context_view.py", f"{AGENT}/project_start.sh",
     f"{AGENT}/task_guard.py", f"{AGENT}/worktree.py",
     "🅓_SYSTEM/AVATAR/Muaddib.md", "🅓_SYSTEM/WORKFLOW/WORKFLOW.md",
-    "🅓_SYSTEM/SOUL/VOICE.md", "🅒_NOW/HANDOFF.md",
+    "🅓_SYSTEM/SOUL/VOICE.md",
     "🅔_STRATEGIA/PROOFS/.gitkeep", "🅕_PRODUKT/.gitkeep", "🅖_ARCHIVE/.gitkeep",
     *(f"{SKILLS}/{name}.md" for name in (
-        "Brain_Storming", "Check_Me", "Grill_Me", "Preflight", "Reflect",
-        "System_Architect", "Workflow_Edit",
+        "Brain_Storming", "Check_Me", "Create_Skill", "Expert_Council", "Grill_Me",
+        "Preflight", "Reflect", "Refresh_Repo", "System_Architect", "Workflow_Edit",
+        "Wzorzec_Zwyciezcow",
     )),
 )
 STARTER = (
-    "README.md", "🅐_OPIS/OPIS_PROJEKTU.md", "🅑_ROADMAP/ROADMAP.md",
+    "README.md", "CONSTITUTION.md", "🅐_OPIS/OPIS_PROJEKTU.md", "🅑_ROADMAP/ROADMAP.md",
     "🅑_ROADMAP/TASKS/TASK-0001.md", "🅒_NOW/CHECKLIST.md",
     "🅒_NOW/STATE_OF_SYSTEM.md", "🅒_NOW/DECISIONS.md",
+    "🅒_NOW/HANDOFF.md",
 )
+AVATAR = "🅓_SYSTEM/AVATAR/Muaddib.md"
+AVATAR_PROJECT = "- **Projekt:** Temple — szablon nowych projektów Fi."
 MARKER = re.compile(r"\{\{([A-Z_]+)\}\}")
 LESSON_HEADER = "# LESSONS — lekcje projektu\n\n"
 SUBSTITUTIONS = re.compile(
@@ -64,6 +68,10 @@ def populate(destination, alias, name, description, owner):
         if path == "AGENTS.md":
             content = content.replace("# AGENTS — TEMPLE\n", f"# AGENTS — {name}\n", 1)
             content = content.replace("Alias: `temple`.", f"Alias: `{alias}`.", 1)
+        elif path == AVATAR:
+            if content.count(AVATAR_PROJECT) != 1:
+                raise ValueError(f"brak wiersza projektu w {path}")
+            content = content.replace(AVATAR_PROJECT, f"- **Projekt:** {name} — {description}")
         elif path == "LESSONS.md":
             sys.path.insert(0, str(ROOT / AGENT))
             from context_view import section

@@ -70,3 +70,12 @@ dla pracy równoległej. Temple używa lokalnej dzierżawy katalogu i raportuje 
 gałęzi z lokalnych refów Git. Integrację i konflikt równoległych zmian weryfikujemy
 na gałęzi zadaniowej. Bootstrap bierze jawnie wybrane pliki zamiast kopiować cały
 katalog z historią Git, stanem sesji i zbiorami badawczymi.
+
+## D28 — Szkielet zgodny z FiAiOs i GOFANS (2026-12-23)
+
+Do nowego projektu trafiają zasady wspólne, a stan i wiedza projektu powstają na miejscu.
+HANDOFF i CONSTITUTION są teraz plikami startowymi, więc stan Temple nie przecieka do nowych
+projektów. Procedura worktree mieszka w CO_PILOT §8. Model pracy pozostaje z FiAiOs: worktree
+i jeden właściciel głównego katalogu. Notatki sesji i scalacz z GOFANS nie weszły, bo rozwiązują
+kolizje wielu stałych sesji, których nowy projekt nie ma. Auto_Codex i Code_Reviewer zostają
+w Temple, ale nie trafiają do projektów: ich progi i role są starsze niż CO_PILOT §10.

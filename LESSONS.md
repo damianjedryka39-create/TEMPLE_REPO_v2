@@ -18,6 +18,16 @@
 6. **Nie chowaj narzędzi** — żadna reorganizacja nie może wyjąć skilla z `SKILL/` ani z routera. "Rzadko używane" ≠ "nieprzydatne". → L14
 7. **Grill_Me jest sakralny** — poza zakresem cięć/merge/zmiany triggera. → L10
 8. **`git add -A` tylko po `git rev-parse --show-toplevel`** — sprawdź `pwd` + toplevel; warning "embedded git repository" = ABORT. Preferuj `git add <ścieżki>`. → L15
+9. **Codex dostaje zamkniętą komendę** — `TASK MODE` w pierwszej linii, zakaz rehydrate, persony i eksploracji, zamknięta lista plików, jeden cel, `--sandbox read-only`. Wzór → CO_PILOT §10.
+10. **Testy i odbiory robi agent, nigdy Fi** — bez kroków „sprawdź na telefonie”. Efekt wizualny oglądasz sam na zrzucie, zanim go oddasz.
+11. **Dowód przed wnioskiem** — wniosek nie jest szerszy niż pomiar. Brak danych = `UNKNOWN`, nigdy wymyślony fakt. Tani odczyt zrób od razu zamiast pisać „nie sprawdzałem”.
+12. **Zbudowane ≠ działa** — dostawa obejmuje wyzwalacz i dowód z normalnej ścieżki użycia. Automat z harmonogramem: przećwicz restart, awarię usługi i logi poza `/tmp`.
+13. **Najprostsza droga, a druga nieudana próba = zmiana drogi** — najpierw sprawdź, co jest wbudowane. Po dwóch porażkach wróć do celu i wypisz inne drogi.
+14. **Nic płatnego bez „tak” Fi** — najpierw darmowe drogi, a przed płatną próbą podaj koszt.
+15. **Pliki Fi: kopiuj, nigdy nie przenoś** — `mv` i `rm` na nie swoich plikach to osobna komenda Fi.
+16. **Zakres jest ścisły** — rób to, o co Fi prosi. Inne zauważone prace wypisz na końcu. To, co Fi zaakceptował, nie wraca bez nowego dowodu.
+17. **Produkcja tylko na jawną komendę** — przed zmianą sprawdź stan celu, po zmianie sprawdź LIVE.
+18. **Zamknięte znika ze wszystkich miejsc** — STATE, CHECKLIST i HANDOFF w jednym przebiegu. Jedna informacja = jeden właściciel.
 
 ---
 

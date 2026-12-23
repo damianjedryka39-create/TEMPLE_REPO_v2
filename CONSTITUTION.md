@@ -1,52 +1,21 @@
-# CONSTITUTION — {{NAZWA_PROJEKTU}}
+# CONSTITUTION — Temple
 
-> version: 1.0 | status: IMMUTABLE | modify: {{OWNER}}_ONLY
-
----
-
-## Zasada Fundamentalna
-
-{{ZASADA_FUNDAMENTALNA — opisz tutaj jednozdaniowo najważniejszą zasadę projektu. Co jest "złotą liczbą" tego systemu?}}
-
----
-
-## Dekalog Ekosystemu
-
-| # | Zasada | Opis |
-|---|--------|------|
-| 1 | {{ZASADA_1}} | {{Opis — np. "Człowiek jest fundamentem"}} |
-| 2 | {{ZASADA_2}} | {{Opis}} |
-| 3 | {{ZASADA_3}} | {{Opis}} |
-| 4 | {{ZASADA_4}} | {{Opis}} |
-| 5 | {{ZASADA_5}} | {{Opis}} |
-| 6 | {{ZASADA_6}} | {{Opis}} |
-| 7 | {{ZASADA_7}} | {{Opis}} |
-| 8 | {{ZASADA_8}} | {{Opis}} |
-| 9 | {{ZASADA_9}} | {{Opis}} |
-| 10 | {{ZASADA_10}} | {{Opis}} |
-
----
-
-## Non-negotiables
-
-| # | Reguła | Uzasadnienie |
-|---|--------|-------------|
-| 1 | {{REGUŁA_1}} | {{Dlaczego nie podlega dyskusji}} |
-| 2 | {{REGUŁA_2}} | {{Dlaczego}} |
-| 3 | {{REGUŁA_3}} | {{Dlaczego}} |
-| 4 | {{REGUŁA_4}} | {{Dlaczego}} |
-| 5 | {{REGUŁA_5}} | {{Dlaczego}} |
-
----
+> Właściciel: Fi. Zmienia ją tylko właściciel.
 
 ## Misja
 
-{{MISJA — jedno zdanie definiujące cel istnienia projektu}}
+Dać każdemu nowemu projektowi Fi aktualny, lekki i sprawdzony szkielet pracy z agentami.
 
-## Filozofia
+## Zasada fundamentalna
 
-> "{{CYTAT_FUNDAMENTALNY — filozoficzne motto projektu}}"
+Do nowego projektu trafia tylko to, co działa dziś i jest wspólne dla wszystkich projektów.
 
----
+## Nienaruszalne
 
-**Procedury operacyjne → `🅓_SYSTEM/AGENT/CO_PILOT.md`**
+1. **Decyduje człowiek.** Agent rekomenduje, a zapisane decyzje właściciela obowiązują do jego zmiany.
+2. **Sekrety zostają poza Git, rozmową i obcymi usługami.**
+3. **Publikacja, kasowanie, wydatek i wysyłka w świat wymagają jawnej zgody.**
+4. **Gotowe znaczy sprawdzone.** Wynik ma dowód z normalnej ścieżki użycia i drogę wycofania.
+5. **Prostota.** Nowa zależność wchodzi, gdy jest dziś potrzebna.
+
+Procedury → [CO_PILOT](🅓_SYSTEM/AGENT/CO_PILOT.md).

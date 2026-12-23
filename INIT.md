@@ -21,8 +21,14 @@ bash '🅓_SYSTEM/AGENT/project_start.sh'
 
 Karta w `🅑_ROADMAP/TASKS/TASK-0001.md` prowadzi przez określenie pierwszego zakresu. Przy następnym klonie skonfiguruj lokalny pre-commit zgodnie z CO_PILOT §3. W worktree wspólna konfiguracja Git działa automatycznie.
 
-Alias jest zapisany w AGENTS.md. Aby używać skrótu `rehydrate <alias>` z katalogu nadrzędnego GOFANS, dodaj ręcznie dokładną ścieżkę projektu i delegację do jego lokalnego kontraktu w routerze workspace. Bezpośredni start działa również poza GOFANS.
+## 3. Podłącz projekt do workspace (robi agent)
+
+1. W `/root/GOFANS-NEOVERSE/AGENTS.md` dodaj alias do tabeli projektów.
+2. Obok sekcji „Wejście do szablonu Temple” dopisz ten sam wyjątek dla nowego aliasu: odczyt lokalnego `AGENTS.md` i jeden start `project_start.sh`. Bez tego `rehydrate <alias>` zabroni uruchomienia startu.
+3. Zdalne repozytorium i pierwszy push wymagają polecenia Fi.
 
 ## Utrzymanie szablonu
 
-Lista przenośnych plików jest w `new_project.py`. Dane początkowe są w `starter/`. Do projektu trafiają wspólne reguły i wybrane skille. Decyzje Temple, materiał badawczy, klony w `REPOSITORIES/`, archiwa i lokalny stan sesji zostają w repozytorium szablonu.
+- Lista przenośnych plików jest w `new_project.py`. Dane początkowe są w `starter/`.
+- Decyzje Temple, materiał badawczy, klony w `REPOSITORIES/`, archiwa i lokalny stan sesji zostają w repozytorium szablonu.
+- Aktualizacja: porównaj wspólne pliki z `Fi_Ai_Os` i `GOFANS_NEOVERSE`, przenieś tylko reguły ważne dla każdego projektu, uruchom testy z README.

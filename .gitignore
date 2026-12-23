@@ -17,6 +17,7 @@
 node_modules/
 .venv/
 __pycache__/
+*.pyc
 
 # Local worktrees, leases and harness overrides
 /.claude/worktrees/
@@ -26,3 +27,5 @@ __pycache__/
 .env
 .env.*
 !.env.example
+*.pem
+*.key

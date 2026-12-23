@@ -81,6 +81,36 @@ class WorkframeTest(unittest.TestCase):
                 if "://" not in target:
                     self.assertTrue((document.parent / target).is_file(), (document, target))
 
+    def test_generated_files_are_current_and_complete(self):
+        self.assertIn('Próba: & "Unicode"', (self.project / "🅓_SYSTEM/AVATAR/Muaddib.md").read_text())
+        skills = self.project / "🅓_SYSTEM/SKILL"
+        copilot = (self.project / AGENT / "CO_PILOT.md").read_text()
+        for skill in skills.glob("*.md"):
+            self.assertIn(f"| {skill.stem} |", copilot)
+            links = re.search(r"^cross_link: \[(.*)\]", skill.read_text(), re.M)
+            for name in re.findall(r"[\w]+\.md", links.group(1) if links else ""):
+                known = (skills / name, self.project / name, self.project / "🅓_SYSTEM/SOUL" / name)
+                self.assertTrue(any(path.is_file() for path in known), (skill.name, name))
+        for document in self.project.rglob("*.md"):
+            text = document.read_text()
+            if document.name != "_TEMPLATE_SKILL.md":
+                self.assertNotRegex(text, r"\{\{(?!\.\.\.)", document)
+            for stale in ("Fi AI OS", "Apple Silicon", "FI-0", "ask_user_input", "Gemini"):
+                self.assertNotIn(stale, text, document)
+
+    def test_conversation_keeps_lease_across_shells(self):
+        env = {k: v for k, v in self.env.items()
+               if k not in {"WORKFRAME_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID"}}
+        def call(command, **identity):
+            return subprocess.run([sys.executable, self.project / AGENT / "worktree.py", command],
+                                  env={**env, **identity}, capture_output=True, text=True,
+                                  timeout=30, start_new_session=True).returncode
+        for variable in ("CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID"):
+            self.assertEqual(call("start", **{variable: "a"}), 0)
+            self.assertEqual(call("checkpoint", **{variable: "a"}), 0)
+            self.assertEqual(call("start", **{variable: "b"}), 3)
+            self.assertEqual(call("end", **{variable: "a"}), 0)
+
     def test_sessions_overlap_and_integrate(self):
         with ThreadPoolExecutor(max_workers=2) as executor:
             outcomes = list(executor.map(

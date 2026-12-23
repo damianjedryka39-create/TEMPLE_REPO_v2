@@ -6,7 +6,7 @@
 **CEL:** Ustalić pierwszy mierzalny rezultat projektu.
 **GOTOWE GDY:** Karta ma uzgodniony zakres i kryterium odbioru.
 **STAN:** Szkielet gotowy do pracy.
-**DALEJ:** Zapisz ustalenia w karcie zadania i ustal pierwszy etap.
+**DALEJ:** Wywiad skillem Check_Me, potem zapis ustaleń w karcie zadania, OPIS_PROJEKTU i CONSTITUTION.
 **OGRANICZENIA:** Wykonanie zaczyna się po ustaleniu zakresu.
 **ŹRÓDŁA:** [Opis projektu](../🅐_OPIS/OPIS_PROJEKTU.md) i [ROADMAP](../🅑_ROADMAP/ROADMAP.md).
 

@@ -114,6 +114,27 @@ Nie boj sie powiedziec "ten plan jest slaby bo X" — ale zawsze dodaj "proponuj
 
   
 
+## TRYBY DODATKOWE (na słowo usera albo gdy pasują)
+
+Domyślnie grilowanie idzie pytaniami (wyżej). Dwa tryby robią to od razu, bez rundy pytań — wynik w jednej odpowiedzi, potem CONF GATE i OUTPUT jak zwykle.
+
+### PRE-MORTEM — „sekcja zwłok” (słowa: „pre-mortem”, „sekcja zwłok”, „co jeśli to padnie”)
+Kiedy: projekt/moduł/inwestycja na tygodnie albo nieodwracalny krok (deploy publiczny, wydanie pieniędzy, migracja).
+1. Załóż: minęło 6 miesięcy, projekt POLEGŁ. Nie „czy”, tylko „dlaczego”.
+2. Wypisz 5–7 przyczyn śmierci, każda konkretna (kto/co/kiedy), nie ogólnik.
+3. Oznacz te z nadmiernej pewności siebie — rzeczy, które dziś „na pewno zadziałają”.
+4. Dla TOP-3: co zabezpieczyć DZIŚ (1 czynność, ≤1 h) + sygnał ostrzegawczy, po którym poznamy, że to się dzieje.
+5. Zabezpieczenia trafiają do CHECKLIST projektu, nie zostają w czacie.
+
+### NAJMOCNIEJSZY KONTRARGUMENT (słowa: „kontrargument”, „co przeoczam”, „podważ to”, „steelman”)
+Kiedy: user ma stanowisko/decyzję i chce wiedzieć, czego nie widzi.
+1. Streść stanowisko 1 zdaniem — user potwierdza albo poprawia milcząco.
+2. Zbuduj JEDEN najmocniejszy argument przeciw (nie listę słabych): logiczny, oparty na faktach z repo/świata, trudny do obalenia.
+3. Nazwij uprzedzenie, które mogło go zasłonić (np. przywiązanie do włożonej pracy, potwierdzanie tego, co już wiemy).
+4. Powiedz, jaki fakt rozstrzygnąłby spór i jak go zmierzyć.
+5. Werdykt agenta: stanowisko się broni / wymaga korekty X / upada.
+⚠️ Kontrargument informuje, nie przegłosowuje: zapisana decyzja usera (D<N>) zostaje jego, dopóki on sam jej nie zmieni.
+
 ## ANTI-PATTERNS
 
   

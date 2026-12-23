@@ -60,7 +60,12 @@ def lease_lock(directory):
 
 
 def session_id():
-    return os.environ.get("WORKFRAME_SESSION_ID") or f"posix-{os.getsid(0)}"
+    # Claude Code i Codex uruchamiają każde polecenie w nowej powłoce, więc sam SID
+    # nie rozpoznaje własnej dzierżawy. Identyfikator rozmowy jest stały.
+    for name in ("WORKFRAME_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID"):
+        if os.environ.get(name):
+            return os.environ[name]
+    return f"posix-{os.getsid(0)}"
 
 
 def session(command, recover, branch, head, dirty):

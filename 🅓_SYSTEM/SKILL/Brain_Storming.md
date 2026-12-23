@@ -61,7 +61,7 @@ ecosystem: {{NAZWA_PROJEKTU}}
 
 Jeśli chcesz brainstormingu, mogę:
 
-**A) UŻYĆ NARZĘDZIA `ask_user_input`** → dam ci interaktywne wybory (preferowane scenariusze, kierunki, priorytet)
+**A) UŻYĆ NARZĘDZIA `AskUserQuestion`** → dam ci interaktywne wybory (preferowane scenariusze, kierunki, priorytet)
 
 **B) URUCHOMIĆ "MULTI-AGENT SIMULATION"** → symulować różne perspektywy (technical lead, user, investor, skeptic)
 
@@ -73,4 +73,4 @@ Jeśli chcesz brainstormingu, mogę:
 
 ## **BRAINSTORMING W KONTEKŚCIE {{NAZWA_PROJEKTU}}:**
 
-{{Opisz kontekst brainstormingu dla tego projektu — jakie tematy, jakie ograniczenia, jakie cele.}}
+Cel, odbiorców i ograniczenia weź z `🅐_OPIS/OPIS_PROJEKTU.md` i `🅒_NOW/DECISIONS.md`. Komplet pomysłów, także odrzuconych, zapisz w pliku. W rozmowie pokaż najlepsze i jedną rekomendację.

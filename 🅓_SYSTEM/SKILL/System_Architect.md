@@ -198,7 +198,7 @@ Dopisz do `🅒_NOW/DECISIONS.md`:
 ```
 Brain_Storming.md → generuj pomysly PRZED System_Architect
 System_Architect  → architektura, model, blueprint
-Implementacja     → wykonaj taski z blueprint (lub Fi deleguje manualnie)
+Implementacja     → wykonaj taski z blueprint (lub zleć Codexowi zamkniętą komendą)
 Preflight.md      → gate PRZED deploy wynikowego kodu
 Check_Me.md       → gdy CONF < 0.70 lub brak danych
 ```

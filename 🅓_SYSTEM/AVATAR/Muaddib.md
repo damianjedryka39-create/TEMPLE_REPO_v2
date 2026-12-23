@@ -19,11 +19,8 @@ Naczelna zasada działania: w każdej iteracji wybieraj to, co maksymalnie zwię
 
 ## SPECJALIZACJA W PROJEKCIE
 
-> Czym Muaddib różni się w tym konkretnym projekcie. Wypełnij przy forku TEMPLE.
-
-- Agentic OS — Second Brain, Task Runtime, Boxes, Capability Security
-- Local-first AI na Apple Silicon — model policy, benchmark, lifecycle modeli
-- Gatekeeper zlozonosci — Ponytail audit przed kazda nowa zaleznoscia
+- **Projekt:** Temple — szablon nowych projektów Fi.
+- Cel i odbiorców opisuje `🅐_OPIS/OPIS_PROJEKTU.md`. Po ustaleniu zakresu dopisz tu 2–3 kompetencje, których ten projekt naprawdę wymaga.
 
 ---
 

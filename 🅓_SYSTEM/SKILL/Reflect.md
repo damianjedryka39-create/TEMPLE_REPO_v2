@@ -8,7 +8,7 @@ agents: [Claude]
 ecosystem: {{NAZWA_PROJEKTU}}
 ---
 
-## 1) Załaduj pliki (ścieżki TEMPLE)
+## 1) Załaduj pliki (ścieżki projektu)
 
 1. `🅓_SYSTEM/AVATAR/Muaddib.md` — CORE: tożsamość + avatar
 2. `🅓_SYSTEM/SOUL/VOICE.md` — głos + charakter (wobec Fi + wobec świata)
